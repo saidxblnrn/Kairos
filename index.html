@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html class="dark" lang="uk">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>KAIROS: Dashboard</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#45dfa4", "on-primary": "#3c0091", "surface-tint": "#d0bcff", "secondary": "#cebdff", "error": "#ffb4ab", "on-primary-fixed-variant": "#5516be", "primary-fixed": "#e9ddff", "on-secondary": "#381385", "primary": "#d0bcff", "tertiary-container": "#00a574", "primary-container": "#a078ff", "surface": "#131319", "inverse-surface": "#e4e1ea", "outline-variant": "#494454", "on-secondary-fixed": "#21005e", "on-error": "#690005", "background": "#131319", "on-secondary-fixed-variant": "#4f319c", "on-background": "#e4e1ea", "secondary-container": "#4f319c", "surface-container-low": "#1b1b21", "on-error-container": "#ffdad6", "secondary-fixed-dim": "#cebdff", "on-primary-container": "#340080", "on-secondary-container": "#bea8ff", "on-tertiary-fixed": "#002114", "tertiary": "#45dfa4", "tertiary-fixed": "#68fcbf", "secondary-fixed": "#e8ddff", "surface-container-lowest": "#0e0e14", "primary-fixed-dim": "#d0bcff", "on-primary-fixed": "#23005c", "inverse-primary": "#6d3bd7", "surface-container-highest": "#35343b", "error-container": "#93000a", "surface-variant": "#35343b", "surface-dim": "#131319", "on-tertiary-container": "#003120", "surface-bright": "#393840", "surface-container-high": "#2a2930", "on-tertiary-fixed-variant": "#005137", "on-surface": "#e4e1ea", "surface-container": "#1f1f26", "outline": "#958ea0", "on-surface-variant": "#cbc3d7", "inverse-on-surface": "#303037", "on-tertiary": "#003825"
+                    },
+                    borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+                    spacing: { "space-md": "1rem", "space-sm": "0.5rem", gutter: "1.5rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", margin: "2rem", "margin-mobile": "1rem", "space-xl": "2rem" },
+                    fontFamily: { "body-lg": ["Geist"], "mono-sm": ["JetBrains Mono"], "mono-lg": ["JetBrains Mono"], "body-md": ["Geist"], "display-lg-mobile": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "display-lg": ["Space Grotesk"], "label-caps": ["JetBrains Mono"], "headline-sm": ["Space Grotesk"], "mono-md": ["JetBrains Mono"], "body-sm": ["Geist"], "headline-lg-mobile": ["Space Grotesk"], "headline-lg": ["Space Grotesk"] },
+                    fontSize: { "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "mono-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "400" }], "mono-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "500" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "display-lg-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "700" }], "label-caps": ["10px", { lineHeight: "12px", letterSpacing: "0.12em", fontWeight: "700" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "mono-md": ["13px", { lineHeight: "18px", letterSpacing: "-0.01em", fontWeight: "500" }], "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- БІЧНА ПАНЕЛЬ -->
+    <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest/95 backdrop-blur-xl z-50 flex flex-col justify-between shadow-[0_0_24px_rgba(0,0,0,0.8)]">
+        <div class="flex flex-col">
+            <div class="h-16 px-space-md flex items-center justify-between bg-surface-container-low/60">
+                <div class="flex items-center gap-space-sm">
+                    <div class="relative flex items-center justify-center">
+                        <div class="absolute -inset-1 rounded-lg bg-primary/20 blur-sm"></div>
+                        <span class="material-symbols-outlined text-primary text-[26px] relative z-10">hub</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-space-xs">
+                            <span class="font-headline-sm text-headline-sm font-bold tracking-widest text-on-surface uppercase">KAIROS</span>
+                            <span class="font-label-caps text-label-caps px-1 py-0.5 rounded bg-secondary-container/50 text-secondary border border-outline-variant/30">v2.4</span>
+                        </div>
+                        <span class="font-mono-sm text-[10px] text-outline tracking-wider uppercase">Optimal Path Engine</span>
+                    </div>
+                </div>
+                <button class="flex items-center justify-center p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link active"><div class="link-content"><span class="material-symbols-outlined text-[20px]">grid_view</span>Dashboard</div></a>
+                <a href="new-optimization.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">add_circle</span>New Optimization</div><span class="material-symbols-outlined text-tertiary text-[14px]">bolt</span></a>
+                <a href="algorithms.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">account_tree</span>Algorithms</div></a>
+                <a href="visualization.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">deployed_code</span>Visualization</div></a>
+                <a href="results-and-analytics.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">monitoring</span>Results & Analytics</div></a>
+                <a href="algorithm-comparison.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">compare_arrows</span>Algorithm Comparison</div></a>
+                <a href="learning-center.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">menu_book</span>Learning Center</div></a>
+                <a href="settings.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">tune</span>Settings</div></a>
+            </nav>
+        </div>
+        
+        <div class="flex flex-col p-space-sm bg-surface-container-low/70 gap-space-xs">
+            <div class="flex items-center justify-between px-space-xs py-1 rounded bg-surface-container-lowest/80">
+                <div class="flex items-center gap-space-xs">
+                    <span class="h-2 w-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(69,223,164,0.8)]"></span>
+                    <span class="font-mono-sm text-mono-sm text-on-surface uppercase">CORE ONLINE</span>
+                </div>
+                <span class="font-label-caps text-label-caps text-tertiary-fixed font-bold">NODE 01</span>
+            </div>
+            <a href="profile.html" class="flex items-center justify-between p-space-xs rounded-lg hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-space-sm">
+                    <div class="relative flex items-center justify-center p-0.5 rounded-full bg-secondary-container">
+                        <img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCiBziAxFFerKlBE5-g2yRS1McOSljon4wK3nVINp8XseF9YUgjwLoZ-1Qu7Sc2JO26nT8kcjoxcopVzmqg--eyoM6ysNbGQOLJw566_KVN-N136_nTT2pDWgufU11W_wceXHjNR7StQ5Tjwdga9_YO7ti_LcFDicBesIr_ZAaYhCRFnKW6IBK6nnlMrU103M7IFm5rtcQt3py-FNKz3THJs_pQD0NBHwIalNLmLNp4rA"/>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1">
+                            <span class="font-mono-md text-mono-md font-semibold text-on-surface">Jinwoo S.</span>
+                            <span id="sidebarLevel" class="font-label-caps text-[9px] px-1 py-0.2 rounded bg-primary/20 text-primary uppercase font-bold">LV.1</span>
+                        </div>
+                        <span class="font-mono-sm text-[10px] text-outline">System Admin</span>
+                    </div>
+                </div>
+                <button class="p-1 text-outline hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">expand_more</span></button>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ГОЛОВНИЙ КОНТЕНТ -->
+    <div class="pl-72 flex flex-col min-h-screen">
+        <header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_16px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center gap-space-sm font-mono-sm text-mono-sm">
+                <span class="text-primary font-bold tracking-wider">KAIROS</span>
+                <span class="text-outline">//</span>
+                <span class="text-outline">SYSTEM</span>
+                <span class="text-outline">//</span>
+                <span class="text-on-surface font-semibold tracking-wide">OPTIMIZATION MATRIX</span>
+            </div>
+            <div class="relative w-96">
+                <div class="flex items-center w-full px-space-sm py-1.5 rounded-lg bg-surface-container-low/80 border border-outline-variant/30 text-outline-variant focus-within:border-primary focus-within:text-on-surface transition-all">
+                    <span class="material-symbols-outlined text-[18px] text-outline mr-2">search</span>
+                    <input class="w-full bg-transparent border-none outline-none font-mono-sm text-mono-sm text-on-surface placeholder:text-outline/60" placeholder="Search algorithms..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-space-md">
+                <div class="flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/40 shadow-inner">
+                    <span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+                    <span class="font-label-caps text-label-caps text-on-surface font-medium">KNAPSACK 0/1 READY</span>
+                </div>
+                <a href="algorithms.html" class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-semibold transition-all shadow-[0_0_14px_rgba(160,120,255,0.4)]">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    <span>Quick Sim</span>
+                </a>
+                <a href="profile.html">
+                    <img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary/40" src="https://lh3.googleusercontent.com/aida/ALJJyrCiBziAxFFerKlBE5-g2yRS1McOSljon4wK3nVINp8XseF9YUgjwLoZ-1Qu7Sc2JO26nT8kcjoxcopVzmqg--eyoM6ysNbGQOLJw566_KVN-N136_nTT2pDWgufU11W_wceXHjNR7StQ5Tjwdga9_YO7ti_LcFDicBesIr_ZAaYhCRFnKW6IBK6nnlMrU103M7IFm5rtcQt3py-FNKz3THJs_pQD0NBHwIalNLmLNp4rA"/>
+                </a>
+            </div>
+        </header>
+
+        <main class="w-full pt-16 bg-background flex-1">
+            <div class="p-space-lg lg:p-space-xl flex flex-col gap-space-lg max-w-[1720px] mx-auto w-full">
+                
+                <!-- Hero Banner -->
+                <div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-lg shadow-xl">
+                    <div class="absolute -right-20 -top-24 w-96 h-96 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
+                    <div class="absolute right-1/3 bottom-0 w-64 h-32 rounded-full bg-tertiary/10 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-space-md">
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-caps text-label-caps text-primary tracking-widest uppercase bg-surface-container-high px-2 py-0.5 rounded">SYSTEM LEVEL 4 CONVERGENCE</span>
+                                <span class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-tertiary">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> ALL CORES SYNCHRONIZED
+                                </span>
+                            </div>
+                            <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Welcome to KAIROS</h1>
+                            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                                Your workspace for intelligent algorithmic optimization. Real-time dynamic programming convergence, greedy heuristic telemetry, and global state space mapping.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-space-sm pt-2 xl:pt-0">
+                            <a href="new-optimization.html" class="px-space-md py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-semibold flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(160,120,255,0.45)]">
+                                <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                <span>New Optimization</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+                    <div class="group relative rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-md hover:shadow-xl transition-all overflow-hidden">
+                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-40 transition-opacity">
+                            <span class="material-symbols-outlined text-tertiary text-[36px]">military_tech</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">TOTAL VALUE YIELD</span>
+                            </div>
+                            <div class="font-display-lg text-[36px] leading-[44px] font-bold text-tertiary mt-1">
+                                <span id="metricXP">0</span> <span class="text-sm font-body-sm text-outline">XP</span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">Maximized Reward</span>
+                        </div>
+                    </div>
+                    <div class="group relative rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-md hover:shadow-xl transition-all overflow-hidden">
+                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-40 transition-opacity">
+                            <span class="material-symbols-outlined text-primary text-[36px]">timer</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">WEIGHT PACKED</span>
+                            </div>
+                            <div class="font-display-lg text-[36px] leading-[44px] font-bold text-primary mt-1">
+                                <span id="metricTime">0</span> <span class="text-sm font-body-sm text-outline">/ <span id="metricLimit">120</span> хв</span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">Час виконання</span>
+                        </div>
+                    </div>
+                    <div class="group relative rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-md hover:shadow-xl transition-all overflow-hidden">
+                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-40 transition-opacity">
+                            <span class="material-symbols-outlined text-secondary text-[36px]">inventory_2</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">ITEM SELECTION</span>
+                            </div>
+                            <div class="font-display-lg text-[36px] leading-[44px] font-bold text-on-surface mt-1">
+                                <span id="metricSelected">0</span> <span class="text-sm font-body-sm text-outline">з <span id="metricTotal">0</span></span>
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">Обрано квестів</span>
+                        </div>
+                    </div>
+                    <div class="group relative rounded-xl bg-surface-container-low p-space-md flex flex-col justify-between shadow-md hover:shadow-xl transition-all overflow-hidden">
+                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-40 transition-opacity">
+                            <span class="material-symbols-outlined text-primary text-[36px]">memory</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">SOLVER CORE</span>
+                            </div>
+                            <div class="font-display-lg text-[24px] leading-[44px] font-bold text-on-surface mt-1" id="solverCoreText">
+                                DP 0/1
+                            </div>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant" id="solverCoreDesc">Dynamic Programming</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Головна сітка -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+                    
+                    <!-- ЛІВА КОЛОНКА -->
+                    <div class="xl:col-span-8 flex flex-col gap-space-lg">
+                        
+                        <!-- Картка візуалізації -->
+                        <div class="rounded-xl bg-surface-container-low p-space-lg shadow-xl relative overflow-hidden">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Active Optimization Matrix</h2>
+                                        <span class="font-label-caps text-label-caps text-primary px-1.5 py-0.5 rounded bg-surface-container-high" id="matrixBadge">DP TABLE</span>
+                                    </div>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="matrixDesc">Візуалізація процесу заповнення таблиці в реальному часі</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Контейнер 1: DP Таблиця -->
+                            <div id="visualizerContainer" class="flex flex-col gap-3">
+                                <div class="bg-background rounded-xl p-4 overflow-auto max-h-[400px] border border-outline-variant/30">
+                                    <table id="dpTable" class="w-full text-center font-mono-sm text-sm border-collapse">
+                                        <tbody>
+                                            <tr><td class="text-outline p-4 text-center">Натисніть "Розрахувати" для запуску симуляції</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Контейнер 2: Greedy -->
+                            <div id="greedyContainer" class="hidden flex-col gap-3">
+                                <div class="bg-background rounded-xl p-4 overflow-auto max-h-[400px] border border-outline-variant/30">
+                                    <div id="greedyList" class="flex flex-col gap-2"></div>
+                                </div>
+                            </div>
+
+                            <!-- Контейнер 3: Brute Force -->
+                            <div id="bruteContainer" class="hidden flex-col gap-3">
+                                <div class="bg-background rounded-xl p-4 overflow-auto max-h-[400px] border border-outline-variant/30 flex flex-col items-center justify-center">
+                                    <div id="bruteBinary" class="text-4xl font-mono-md font-bold text-primary tracking-[0.5em] mb-4 h-12"></div>
+                                    <div class="flex gap-6 text-sm font-mono-sm">
+                                        <span class="text-outline">Поточна вага: <span id="bruteWeight" class="text-on-surface">0</span></span>
+                                        <span class="text-outline">Поточний XP: <span id="bruteXP" class="text-tertiary">0</span></span>
+                                        <span class="text-outline">Рекорд: <span id="bruteBest" class="text-secondary font-bold">0</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- База квестів -->
+                        <div class="rounded-xl bg-surface-container-low p-space-lg shadow-xl flex flex-col gap-space-md">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">База квестів</h2>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Доступні активності для планування</span>
+                                </div>
+                                <span id="badgeTotal" class="px-2 py-1 rounded bg-surface-container-high text-outline font-mono-sm text-[10px] uppercase">0 items</span>
+                            </div>
+                            <div id="taskList" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[300px] overflow-y-auto pr-1">
+                                <div class="col-span-full p-4 rounded-xl border border-dashed border-outline-variant/40 text-center text-outline font-mono-sm flex items-center justify-center">
+                                    Додайте квести з форми праворуч...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ПРАВА КОЛОНКА -->
+                    <div class="xl:col-span-4 flex flex-col gap-space-lg">
+                        
+                        <!-- Форма додавання -->
+                        <div class="rounded-xl bg-surface-container-low p-space-lg shadow-xl relative overflow-hidden flex flex-col gap-space-md">
+                            <div class="absolute -right-8 -bottom-8 w-48 h-48 rounded-full bg-primary-container/10 blur-xl pointer-events-none"></div>
+                            <div class="flex items-center justify-between pb-space-xs relative z-10">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary text-[22px]">add_task</span>
+                                    <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Новий квест</h3>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col gap-3 relative z-10">
+                                <div>
+                                    <label class="text-[11px] font-mono-sm text-outline uppercase">Назва квесту</label>
+                                    <input type="text" id="taskName" class="w-full mt-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="Напр., Прочитати главу">
+                                </div>
+                                <div class="flex gap-3">
+                                    <div class="flex-1">
+                                        <label class="text-[11px] font-mono-sm text-outline uppercase">Час (хв)</label>
+                                        <input type="number" id="taskTime" class="w-full mt-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary" placeholder="30">
+                                    </div>
+                                    <div class="flex-1">
+                                        <label class="text-[11px] font-mono-sm text-outline uppercase">Винагорода (XP)</label>
+                                        <input type="number" id="taskXP" class="w-full mt-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary" placeholder="50">
+                                    </div>
+                                </div>
+                                <button onclick="addTask()" class="mt-2 w-full py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-mono-md text-mono-md font-semibold flex items-center justify-center gap-2 transition-all border border-outline-variant/50">
+                                    <span class="material-symbols-outlined text-[18px]">save</span> Додати до бази
+                                </button>
+                            </div>
+
+                            <hr class="border-outline-variant/30 my-1">
+
+                            <div class="flex flex-col gap-2 relative z-10">
+                                <label class="text-[11px] font-mono-sm text-outline uppercase">Ліміт часу (хв)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="timeLimit" value="120" class="w-24 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary">
+                                    <button onclick="generatePlan()" class="flex-1 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_0_14px_rgba(160,120,255,0.35)]">
+                                        <span class="material-symbols-outlined text-[18px]">play_arrow</span> Розрахувати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Затверджений план -->
+                        <div class="rounded-xl bg-surface-container-low p-space-lg shadow-xl flex flex-col gap-space-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Затверджений план</span>
+                                <span id="badgeIncluded" class="px-2 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-caps text-[10px] uppercase border border-tertiary/30">0 items</span>
+                            </div>
+                            <div id="planList" class="flex flex-col gap-2 max-h-[300px] overflow-y-auto">
+                                <div class="p-4 rounded-lg border border-dashed border-outline-variant/40 text-center text-outline font-mono-sm flex items-center justify-center h-full">
+                                    Очікування розрахунку...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="router.js"></script>
+</body>
+</html>

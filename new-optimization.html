@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html class="dark" lang="uk">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>KAIROS: New Optimization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#494454","background":"#131319","surface-container-high":"#2a2930","primary-container":"#a078ff","tertiary":"#45dfa4","surface-container":"#1f1f26","on-surface":"#e4e1ea","surface-container-highest":"#35343b","on-surface-variant":"#cbc3d7","error":"#ffb4ab","primary":"#d0bcff","secondary":"#cebdff","on-primary-container":"#340080","surface-container-low":"#1b1b21","surface-container-lowest":"#0e0e14","secondary-container":"#4f319c","on-secondary":"#381385"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","space-sm":"0.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-xl":"2rem"},fontFamily:{"body-md":["Geist"],"mono-md":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"headline-sm":["Space Grotesk"],"label-caps":["JetBrains Mono"]}}}}
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+    <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest/95 backdrop-blur-xl z-50 flex flex-col justify-between shadow-[0_0_24px_rgba(0,0,0,0.8)] border-r border-outline-variant/20">
+        <div class="flex flex-col">
+            <div class="h-16 px-4 flex items-center justify-between bg-surface-container-low/60">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-[26px]">hub</span>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-widest text-on-surface uppercase text-sm">KAIROS</span>
+                        <span class="text-[10px] text-outline uppercase">Optimal Path Engine</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">grid_view</span>Dashboard</div></a>
+                <a href="new-optimization.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">add_circle</span>New Optimization</div></a>
+                <a href="algorithms.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">account_tree</span>Algorithms</div></a>
+                <a href="visualization.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">deployed_code</span>Visualization</div></a>
+                <a href="results-and-analytics.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">monitoring</span>Results & Analytics</div></a>
+                <a href="algorithm-comparison.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">compare_arrows</span>Algorithm Comparison</div></a>
+                <a href="learning-center.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">menu_book</span>Learning Center</div></a>
+                <a href="settings.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">tune</span>Settings</div></a>
+            </nav>
+        </div>
+        <div class="p-4 bg-surface-container-low/70 border-t border-outline-variant/20">
+            <a href="profile.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">JS</div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-on-surface">Jinwoo S.</span>
+                        <span class="text-[10px] text-outline">System Admin</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <div class="pl-72 flex flex-col min-h-screen">
+        <header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_16px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center gap-space-sm font-mono-sm text-mono-sm">
+                <span class="text-primary font-bold tracking-wider">KAIROS</span>
+                <span class="text-outline">//</span>
+                <span class="text-on-surface font-semibold tracking-wide">NEW OPTIMIZATION</span>
+            </div>
+            <div class="flex items-center gap-space-md">
+                <div class="flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/40 shadow-inner">
+                    <span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+                    <span class="font-label-caps text-label-caps text-on-surface font-medium">KNAPSACK 0/1 READY</span>
+                </div>
+                <a href="algorithms.html" class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-semibold transition-all shadow-[0_0_14px_rgba(160,120,255,0.4)]">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    <span>Quick Sim</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="w-full pt-16 bg-background flex-1">
+            <div class="flex flex-col w-full">
+                <div class="p-space-lg flex flex-col gap-space-lg max-w-[1560px] mx-auto w-full">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-space-xs font-mono-sm text-mono-sm text-outline">
+                                <span class="text-primary font-bold">WORKSPACE</span>
+                                <span>//</span>
+                                <span class="text-on-surface-variant">OPTIMIZATION MATRIX</span>
+                                <span>//</span>
+                                <span class="text-tertiary">0/1 KNAPSACK INSTANCE</span>
+                            </div>
+                            <h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">New Optimization Workspace</h1>
+                            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Configure physical constraints, parameterize discrete item payloads, and establish capacity bounds for algorithmic verification.</p>
+                        </div>
+                        <div class="flex items-center flex-wrap gap-space-xs">
+                            <button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-mono-md text-mono-md transition-all shadow-sm" id="btn-load-dataset">
+                                <span class="material-symbols-outlined text-[18px] text-tertiary">dataset</span>
+                                <span>Load Example</span>
+                            </button>
+                            <a class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-semibold shadow-[0_0_20px_rgba(160,120,255,0.45)] hover:shadow-[0_0_28px_rgba(160,120,255,0.7)] transition-all" href="algorithms.html">
+                                <span>Proceed to Algorithms</span>
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+                        <div class="md:col-span-4 rounded-xl p-space-md bg-surface-container-low backdrop-blur-xl flex flex-col justify-between shadow-md relative overflow-hidden group">
+                            <div class="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-primary/10 blur-xl group-hover:bg-primary/20 transition-all pointer-events-none"></div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-label-caps text-label-caps text-outline uppercase">SYS.PARAM // 01</span>
+                                <span class="font-mono-sm text-mono-sm text-secondary px-1.5 py-0.5 rounded bg-surface-container-highest">INSTANCE ID</span>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-mono-sm text-mono-sm text-on-surface-variant flex items-center gap-1" for="problem-id-input">
+                                    <span class="material-symbols-outlined text-[14px] text-primary">edit_note</span>Problem Identifier
+                                </label>
+                                <input class="w-full bg-surface-container-lowest px-3 py-2 rounded-lg font-mono-md text-mono-md text-on-surface focus:outline-none focus:bg-surface-container-high transition-all" id="problem-id-input" type="text" value="Orbital Cargo Optimization #042"/>
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 rounded-xl p-space-md bg-surface-container-low backdrop-blur-xl flex flex-col justify-between shadow-md relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-label-caps text-label-caps text-outline uppercase">SYS.BOUND // CAPACITY</span>
+                                <span class="font-mono-sm text-mono-sm text-tertiary px-1.5 py-0.5 rounded bg-tertiary-container/30">MAX LOAD (W)</span>
+                            </div>
+                            <div class="flex items-end gap-space-sm">
+                                <div class="flex-1 flex flex-col gap-1">
+                                    <label class="font-mono-sm text-mono-sm text-on-surface-variant" for="capacity-input">Knapsack Limit</label>
+                                    <div class="relative flex items-center">
+                                        <input class="w-full bg-surface-container-lowest px-3 py-2 rounded-lg font-headline-md text-headline-md text-primary font-bold focus:outline-none focus:bg-surface-container-high transition-all" id="capacity-input" max="999" min="1" type="number" value="15"/>
+                                        <span class="absolute right-3 font-mono-md text-mono-md text-outline">W_max</span>
+                                    </div>
+                                </div>
+                                <div class="flex rounded-lg bg-surface-container-lowest p-1">
+                                    <button class="unit-btn px-2.5 py-1.5 rounded text-on-primary bg-primary-container font-mono-sm text-mono-sm font-bold shadow-sm transition-all" data-unit="kg">kg</button>
+                                    <button class="unit-btn px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-mono-sm text-mono-sm transition-all" data-unit="lbs">lbs</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 rounded-xl p-space-md bg-surface-container-low backdrop-blur-xl flex flex-col justify-between shadow-md relative overflow-hidden">
+                            <div class="grid grid-cols-3 gap-2 py-1">
+                                <div class="flex flex-col bg-surface-container-lowest/80 p-2 rounded-lg">
+                                    <span class="font-mono-sm text-mono-sm text-outline">Items</span>
+                                    <span class="font-headline-sm text-headline-sm font-bold text-on-surface" id="metric-items">6</span>
+                                </div>
+                                <div class="flex flex-col bg-surface-container-lowest/80 p-2 rounded-lg">
+                                    <span class="font-mono-sm text-mono-sm text-outline">Weight</span>
+                                    <span class="font-headline-sm text-headline-sm font-bold text-secondary" id="metric-weight">16 kg</span>
+                                </div>
+                                <div class="flex flex-col bg-surface-container-lowest/80 p-2 rounded-lg">
+                                    <span class="font-mono-sm text-mono-sm text-outline">Total Val</span>
+                                    <span class="font-headline-sm text-headline-sm font-bold text-tertiary" id="metric-value">$40</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rounded-xl bg-surface-container-low backdrop-blur-xl shadow-lg flex flex-col overflow-hidden">
+                        <div class="w-full overflow-x-auto">
+                            <table class="w-full text-left font-body-md text-body-md">
+                                <thead class="bg-surface-container-lowest/80 text-outline font-label-caps text-label-caps uppercase tracking-wider select-none">
+                                    <tr>
+                                        <th class="py-3 px-4 min-w-[200px]">Item Descriptor</th>
+                                        <th class="py-3 px-4 w-44">Weight</th>
+                                        <th class="py-3 px-4 w-32">Value</th>
+                                        <th class="py-3 px-4 min-w-[180px]">v/w Ratio</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-mono-md text-mono-md text-on-surface" id="items-table-body">
+                                    <tr class="hover:bg-surface-container/60 transition-colors group">
+                                        <td class="py-3.5 px-4"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">laptop_mac</span>Laptop</div></td>
+                                        <td class="py-3.5 px-4"><span class="font-bold">4 kg</span></td>
+                                        <td class="py-3.5 px-4"><span class="text-primary font-bold">10 pts</span></td>
+                                        <td class="py-3.5 px-4"><span class="text-secondary font-bold">2.50</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-container/60 transition-colors group">
+                                        <td class="py-3.5 px-4"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">photo_camera</span>Camera</div></td>
+                                        <td class="py-3.5 px-4"><span class="font-bold">3 kg</span></td>
+                                        <td class="py-3.5 px-4"><span class="text-primary font-bold">8 pts</span></td>
+                                        <td class="py-3.5 px-4"><span class="text-secondary font-bold">2.67</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.unit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.unit-btn').forEach(b => {
+                    b.className = 'unit-btn px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-mono-sm text-mono-sm transition-all';
+                });
+                this.className = 'unit-btn px-2.5 py-1.5 rounded text-on-primary bg-primary-container font-mono-sm text-mono-sm font-bold shadow-sm transition-all';
+            });
+        });
+    </script>
+    <script src="router.js"></script>
+</body>
+</html>

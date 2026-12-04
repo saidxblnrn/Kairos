@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="dark" lang="uk">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>KAIROS: Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#494454","background":"#131319","error-container":"#93000a","outline":"#958ea0","secondary-fixed-dim":"#cebdff","primary-fixed":"#e9ddff","surface-container-high":"#2a2930","inverse-on-surface":"#303037","primary-container":"#a078ff","surface":"#131319","on-tertiary-container":"#003120","tertiary":"#45dfa4","tertiary-fixed-dim":"#45dfa4","surface-container":"#1f1f26","surface-container-highest":"#35343b","on-surface":"#e4e1ea","surface-bright":"#393840","error":"#ffb4ab","primary":"#d0bcff","on-surface-variant":"#cbc3d7","on-tertiary":"#003825","secondary":"#cebdff","on-primary-container":"#340080","surface-container-low":"#1b1b21","surface-container-lowest":"#0e0e14","on-background":"#e4e1ea","secondary-container":"#4f319c","on-secondary":"#381385","on-secondary-container":"#bea8ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","space-sm":"0.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-xl":"2rem"},fontFamily:{"body-md":["Geist"],"mono-md":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"headline-sm":["Space Grotesk"],"label-caps":["JetBrains Mono"]}}}}
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- УНІВЕРСАЛЬНЕ МЕНЮ -->
+    <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest/95 backdrop-blur-xl z-50 flex flex-col justify-between shadow-[0_0_24px_rgba(0,0,0,0.8)] border-r border-outline-variant/20">
+        <div class="flex flex-col">
+            <div class="h-16 px-4 flex items-center justify-between bg-surface-container-low/60">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-[26px]">hub</span>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-widest text-on-surface uppercase text-sm">KAIROS</span>
+                        <span class="text-[10px] text-outline uppercase">Optimal Path Engine</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">grid_view</span>Dashboard</div></a>
+                <a href="new-optimization.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">add_circle</span>New Optimization</div></a>
+                <a href="algorithms.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">account_tree</span>Algorithms</div></a>
+                <a href="visualization.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">deployed_code</span>Visualization</div></a>
+                <a href="results-and-analytics.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">monitoring</span>Results & Analytics</div></a>
+                <a href="algorithm-comparison.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">compare_arrows</span>Algorithm Comparison</div></a>
+                <a href="learning-center.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">menu_book</span>Learning Center</div></a>
+                <a href="settings.html" class="sidebar-link"><div class="link-content"><span class="material-symbols-outlined text-[20px]">tune</span>Settings</div></a>
+            </nav>
+        </div>
+        <div class="p-4 bg-surface-container-low/70 border-t border-outline-variant/20">
+            <a href="profile.html" class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">JS</div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-on-surface">Jinwoo S.</span>
+                        <span class="text-[10px] text-outline">System Admin</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ГОЛОВНИЙ КОНТЕНТ -->
+    <div class="pl-72 flex flex-col min-h-screen">
+        <header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_16px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center gap-space-sm font-mono-sm text-mono-sm">
+                <span class="text-primary font-bold tracking-wider">KAIROS</span>
+                <span class="text-outline">//</span>
+                <span class="text-on-surface font-semibold tracking-wide">SYSTEM SETTINGS</span>
+            </div>
+            <div class="flex items-center gap-space-md">
+                <div class="flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/40 shadow-inner">
+                    <span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+                    <span class="font-label-caps text-label-caps text-on-surface font-medium">CONFIG.SYS</span>
+                </div>
+                <a href="algorithms.html" class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-semibold transition-all shadow-[0_0_14px_rgba(160,120,255,0.4)]">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    <span>Quick Sim</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="w-full pt-16 bg-background flex-1">
+            <div class="p-space-lg max-w-7xl mx-auto w-full flex flex-col gap-space-lg">
+                <div class="flex flex-col gap-space-xs">
+                    <div class="flex items-center gap-space-xs font-mono-sm text-mono-sm text-outline">
+                        <span class="text-primary tracking-widest font-semibold">KAIROS</span><span>//</span><span class="text-outline">SYSTEM ARCHITECTURE</span><span>//</span><span class="text-secondary font-medium uppercase tracking-wider">PREFERENCES</span>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+                        <div>
+                            <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-on-surface flex items-center gap-space-sm">System Preferences & Settings<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-secondary-container/60 text-secondary border border-outline-variant/40">CONFIG.SYS</span></h1>
+                            <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-1">Configure computational telemetry thresholds, interface styling, anime sensory FX, and algorithmic runtime parameters.</p>
+                        </div>
+                        <div class="flex items-center gap-space-xs font-mono-sm text-mono-sm px-3 py-1.5 rounded-lg bg-surface-container-high/80 text-tertiary">
+                            <span class="material-symbols-outlined text-[16px]">sync</span><span>AUTO-SYNC ENABLED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-7 flex flex-col gap-space-lg">
+                        <section class="rounded-xl bg-surface-container/70 backdrop-blur-xl p-space-lg shadow-xl relative overflow-hidden flex flex-col gap-space-md">
+                            <div class="flex items-center justify-between pb-space-sm">
+                                <div class="flex items-center gap-space-sm">
+                                    <div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-secondary"><span class="material-symbols-outlined text-[20px]">auto_awesome</span></div>
+                                    <div>
+                                        <h2 class="font-headline-sm text-headline-sm text-on-surface">Appearance & Sensory Overclock</h2>
+                                        <p class="font-mono-sm text-mono-sm text-outline">HUD shader depth, chroma profiles & sensory feedback</p>
+                                    </div>
+                                </div>
+                                <span class="font-label-caps text-label-caps text-primary bg-primary-container/20 px-2 py-1 rounded">SYS.FX // 01</span>
+                            </div>
+                            
+                            <div class="flex flex-col gap-space-sm pt-space-xs">
+                                <label class="font-mono-sm text-mono-sm text-on-surface-variant uppercase tracking-wider">Sensory Stimulation Feed</label>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest/90 hover:bg-surface-container-lowest transition-colors">
+                                    <div class="flex items-center gap-space-sm">
+                                        <span class="material-symbols-outlined text-primary text-[20px]">blur_on</span>
+                                        <div>
+                                            <div class="font-mono-md text-mono-md text-on-surface font-semibold">Particle HUD & Mana Aura</div>
+                                            <div class="font-body-sm text-body-sm text-outline">Emitters glow violet upon state tree memoization & optimal resolution</div>
+                                        </div>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input checked="" class="sr-only peer" type="checkbox"/>
+                                        <div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container shadow-[0_0_12px_rgba(160,120,255,0.4)]"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest/90 hover:bg-surface-container-lowest transition-colors">
+                                    <div class="flex items-center gap-space-sm">
+                                        <span class="material-symbols-outlined text-primary text-[20px]">volume_up</span>
+                                        <div>
+                                            <div class="font-mono-md text-mono-md text-on-surface font-semibold">Sound FX & Audio Feedback</div>
+                                            <div class="font-body-sm text-body-sm text-outline">Subtle tactical chimes on algorithmic convergence & pivot triggers</div>
+                                        </div>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input checked="" class="sr-only peer" type="checkbox"/>
+                                        <div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container shadow-[0_0_12px_rgba(160,120,255,0.4)]"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="lg:col-span-5 flex flex-col gap-space-lg">
+                        <section class="rounded-xl bg-surface-container/70 backdrop-blur-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+                            <div class="flex items-center justify-between pb-space-sm">
+                                <div class="flex items-center gap-space-sm">
+                                    <div class="w-8 h-8 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary"><span class="material-symbols-outlined text-[20px]">memory</span></div>
+                                    <div>
+                                        <h2 class="font-headline-sm text-headline-sm text-on-surface">Engine Runtime Matrix</h2>
+                                        <p class="font-mono-sm text-mono-sm text-outline">Recurrence clock, memoization buffer & heuristics</p>
+                                    </div>
+                                </div>
+                                <span class="font-label-caps text-label-caps text-tertiary bg-tertiary-container/40 px-2 py-1 rounded">SYS.ENG // 02</span>
+                            </div>
+                            
+                            <div class="flex flex-col gap-space-xs pt-space-xs">
+                                <div class="flex justify-between items-center">
+                                    <label class="font-mono-sm text-mono-sm text-on-surface-variant uppercase tracking-wider">Recurrence Step Speed</label>
+                                    <span class="font-mono-sm text-mono-sm px-2 py-0.5 rounded bg-surface-container-high text-primary font-bold" id="speedValue">Smooth 250ms</span>
+                                </div>
+                                <input class="w-full h-1.5 bg-surface-container-lowest rounded-lg appearance-none cursor-pointer accent-primary-container" id="speedRange" max="3" min="1" type="range" value="2"/>
+                            </div>
+
+                            <div class="flex flex-col gap-space-xs pt-space-xs">
+                                <label class="font-mono-sm text-mono-sm text-on-surface-variant uppercase tracking-wider">Memoization Cache Buffer</label>
+                                <div class="grid grid-cols-2 gap-space-sm">
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface-container-high transition-colors">
+                                        <div class="flex items-center gap-2"><input class="accent-primary" name="memoCache" type="radio"/><div class="flex flex-col"><span class="font-mono-md text-mono-md text-on-surface">64 MB</span><span class="font-mono-sm text-[10px] text-outline">Lightweight</span></div></div>
+                                    </label>
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface-container-high transition-colors">
+                                        <div class="flex items-center gap-2"><input checked="" class="accent-primary" name="memoCache" type="radio"/><div class="flex flex-col"><span class="font-mono-md text-mono-md text-primary font-semibold">512 MB</span><span class="font-mono-sm text-[10px] text-tertiary">Deep Memo</span></div></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Bottom Actions -->
+                <section class="rounded-xl bg-surface-container/90 backdrop-blur-xl p-space-lg shadow-2xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
+                    <div class="flex flex-col sm:flex-row items-center gap-space-md text-center sm:text-left">
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-center sm:justify-start gap-space-xs">
+                                <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Jinwoo S.</span>
+                                <span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-extrabold tracking-widest">LV.84 ADMIN</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-space-sm font-mono-sm text-mono-sm text-outline mt-0.5">
+                                <span class="flex items-center gap-1 text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>NODE-01 // Core Online</span>
+                                <span>•</span>
+                                <span>KAIROS Engine v2.4.0-PROD</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-space-sm w-full md:w-auto justify-end">
+                        <button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-outline hover:text-on-surface font-mono-md text-mono-md transition-all flex items-center gap-1.5" id="clearCacheBtn" type="button"><span class="material-symbols-outlined text-[18px]">delete_sweep</span><span>Clear Cache</span></button>
+                        <button class="px-space-lg py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-mono-md text-mono-md font-bold transition-all shadow-[0_0_16px_rgba(160,120,255,0.45)] flex items-center gap-2" id="saveBtn" type="button"><span class="material-symbols-outlined text-[18px]">verified</span><span>Save Preferences</span></button>
+                    </div>
+                </section>
+            </div>
+            
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+                    document.querySelectorAll('.sidebar-link').forEach(link => {
+                        if (link.getAttribute('href') === currentPath) link.classList.add('active');
+                    });
+                });
+                const range = document.getElementById('speedRange'); const label = document.getElementById('speedValue');
+                if (range && label) { range.addEventListener('input', (e) => { label.textContent = e.target.value === '1' ? 'Fast 50ms' : (e.target.value === '3' ? 'Stepped Manual' : 'Smooth 250ms'); }); }
+            </script>
+        </main>
+    </div>
+</body>
+</html>

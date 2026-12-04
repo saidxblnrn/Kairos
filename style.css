@@ -1,0 +1,41 @@
+/* --- СТИЛІ ДЛЯ БІЧНОЇ ПАНЕЛІ --- */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 12px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #cbc3d7; /* Світло-сірий колір */
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar-link:hover {
+    background-color: #2a2930; /* Темно-сірий фон при наведенні */
+    color: #e4e1ea;
+}
+
+/* Активна кнопка (фіолетова) */
+.sidebar-link.active {
+    background-color: #a078ff; /* Фіолетовий */
+    color: #340080; /* Темно-фіолетовий текст */
+    font-weight: 700;
+    box-shadow: 0 0 16px rgba(160, 120, 255, 0.35);
+}
+
+/* Вирівнювання іконки та тексту */
+.link-content {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Відступ між іконкою та текстом */
+}
